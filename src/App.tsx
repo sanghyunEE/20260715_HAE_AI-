@@ -131,12 +131,23 @@ export default function App() {
         }),
       });
 
-      if (!response.ok) {
-        const errData = await response.json();
-        throw new Error(errData.error || "분석 요청에 실패했습니다.");
+      const responseText = await response.text();
+      let data: any;
+      try {
+        data = JSON.parse(responseText);
+      } catch (parseErr) {
+        console.error("Failed to parse response as JSON:", responseText);
+        throw new Error(
+          `서버가 올바른 JSON 응답을 반환하지 않았습니다. (HTML/텍스트 응답 수신)
+          이 오류는 백엔드 서버가 준비되지 않았거나 API Key 오류일 때 발생할 수 있습니다.
+          잠시 후 다시 시도해 주시거나, 개발 서버를 재기동해 주세요.`
+        );
       }
 
-      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "분석 요청에 실패했습니다.");
+      }
+
       setQuestions(data.questions || []);
       
       // Initialize empty answers map
@@ -148,7 +159,7 @@ export default function App() {
       setCurrentStage("PRE_CHECK_QUESTIONS");
     } catch (err: any) {
       console.error(err);
-      setErrorMsg(err.message || "서버와 통신하는 중 요류가 발생했습니다.");
+      setErrorMsg(err.message || "서버와 통신하는 중 오류가 발생했습니다.");
       setCurrentStage("WELCOME");
     }
   };
@@ -181,12 +192,22 @@ export default function App() {
         }),
       });
 
-      if (!response.ok) {
-        const errData = await response.json();
-        throw new Error(errData.error || "체크리스트 생성에 실패했습니다.");
+      const responseText = await response.text();
+      let data: any;
+      try {
+        data = JSON.parse(responseText);
+      } catch (parseErr) {
+        console.error("Failed to parse response as JSON:", responseText);
+        throw new Error(
+          `서버가 올바른 JSON 응답을 반환하지 않았습니다. (HTML/텍스트 응답 수신)
+          이 오류는 백엔드 서버가 준비되지 않았거나 API Key 오류일 때 발생할 수 있습니다.
+          잠시 후 다시 시도해 주시거나, 개발 서버를 재기동해 주세요.`
+        );
       }
 
-      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "체크리스트 생성에 실패했습니다.");
+      }
       
       // Inject completed: false to all tasks
       const formattedCategories = (data.categories || []).map((cat: any) => ({
