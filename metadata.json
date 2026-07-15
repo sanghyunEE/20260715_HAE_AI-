@@ -1,0 +1,6 @@
+{
+  "name": "일일 업무 점검 및 태스크 매니저",
+  "description": "사용자의 하루 업무 상황을 분석하여 돌발 리스크를 사전에 방지하고 맞춤형 일일 점검 체크리스트를 설계해주는 프로페셔널 업무 생산성 비서 서비스",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
