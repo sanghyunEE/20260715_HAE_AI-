@@ -32,7 +32,7 @@ function getGeminiClient(): GoogleGenAI {
 }
 
 // 1. API: Analyze situation and generate pre-check questions
-app.post("/api/analyze-situation", async (req: Request, res: Response) => {
+export async function analyzeSituationHandler(req: Request, res: Response) {
   try {
     const { situation, task, intent, concerns } = req.body;
 
@@ -102,10 +102,12 @@ app.post("/api/analyze-situation", async (req: Request, res: Response) => {
     console.error("Analyze Situation Error:", error);
     res.status(500).json({ error: error.message || "서버 오류가 발생했습니다." });
   }
-});
+}
+
+app.post("/api/analyze-situation", analyzeSituationHandler);
 
 // 2. API: Generate final comprehensive checklist
-app.post("/api/generate-checklist", async (req: Request, res: Response) => {
+export async function generateChecklistHandler(req: Request, res: Response) {
   try {
     const { context, answers } = req.body;
     const { situation, task, intent, concerns } = context;
@@ -200,7 +202,9 @@ ${answers.map((ans: any) => `- 질문: ${ans.questionText}\n  - 답변: ${ans.an
     console.error("Generate Checklist Error:", error);
     res.status(500).json({ error: error.message || "서버 오류가 발생했습니다." });
   }
-});
+}
+
+app.post("/api/generate-checklist", generateChecklistHandler);
 
 // Setup Vite or Static assets serving
 async function startServer() {
